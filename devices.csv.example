@@ -1,0 +1,4 @@
+hostname,ip,type,username,password,platform
+PE_AGREB,10.220.14.11,ASR-920,admin,changeme,
+PE_FES,10.220.14.12,ME-3600X,admin,changeme,
+PE_RABAT,10.220.14.13,PE Route Reflector,admin,changeme,

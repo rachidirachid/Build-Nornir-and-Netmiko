@@ -1,0 +1,6 @@
+# Commandes collectées sur les ME-3600X
+show running-config
+show version
+show inventory
+show interfaces
+show ip interface brief

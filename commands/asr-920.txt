@@ -1,0 +1,6 @@
+# Commandes collectées sur les ASR-920 (priv 15, pas de pagination attendue)
+show running-config
+show version
+show inventory
+show interfaces
+show ip interface brief

@@ -1,0 +1,5 @@
+# Commandes collectées sur les PE Route Reflector
+show running-config
+show version
+show bgp all summary
+show ip bgp summary
