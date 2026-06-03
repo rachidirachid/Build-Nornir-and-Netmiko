@@ -11,6 +11,8 @@ import logging
 import sys
 from pathlib import Path
 
+from nornir.core.exceptions import NornirSubTaskError
+
 from collector.commands import load_commands_by_type
 from collector.inventory import build_inventory, build_nornir, read_devices
 from collector.output import write_device_output, write_summary
@@ -64,8 +66,12 @@ def write_results(agg, types_by_host, outdir):
     successes, failures = [], []
     for host_name, multi in agg.items():
         if multi.failed:
-            exc = multi.exception
-            failures.append((host_name, repr(exc) if exc else "échec inconnu"))
+            root = next(
+                (r.exception for r in reversed(multi)
+                 if r.exception and not isinstance(r.exception, NornirSubTaskError)),
+                multi.exception,
+            )
+            failures.append((host_name, repr(root) if root else "échec inconnu"))
             continue
         text = multi[0].result
         write_device_output(outdir, types_by_host[host_name], host_name, text)

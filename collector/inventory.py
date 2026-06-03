@@ -46,10 +46,10 @@ def read_devices(csv_path) -> list:
                 continue
             devices.append({
                 "hostname": row["hostname"].strip(),
-                "ip": row["ip"].strip(),
-                "type": row["type"].strip(),
-                "username": row["username"].strip(),
-                "password": row["password"],  # pas de strip : mot de passe brut
+                "ip": (row.get("ip") or "").strip(),
+                "type": (row.get("type") or "").strip(),
+                "username": (row.get("username") or "").strip(),
+                "password": row.get("password") or "",  # pas de strip : mot de passe brut
                 "platform": resolve_platform(row),
             })
         return devices

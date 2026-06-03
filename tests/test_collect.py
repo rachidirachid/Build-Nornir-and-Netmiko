@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from nornir.core.exceptions import NornirSubTaskError
+
 from collect import parse_args, write_results, base_dir, resolve_path
 
 
@@ -52,10 +54,17 @@ def test_resolve_path_absolute_is_unchanged():
 
 
 def test_write_results_writes_files_and_summary(tmp_path):
+    # Build a genuine NornirSubTaskError wrapper without triggering its heavy __init__
+    wrapper = NornirSubTaskError.__new__(NornirSubTaskError)
+
     types_by_host = {"PE_OK": "ASR-920", "PE_KO": "ME-3600X"}
     agg = {
         "PE_OK": FakeMultiResult([FakeResultItem(result="PE_OK#show version\nX\n\n")]),
-        "PE_KO": FakeMultiResult([FakeResultItem(exception=RuntimeError("timeout"), failed=True)]),
+        # Real nornir ordering: wrapper NornirSubTaskError at index 0, real cause appended last
+        "PE_KO": FakeMultiResult([
+            FakeResultItem(exception=wrapper, failed=True),                        # wrapper at index 0
+            FakeResultItem(exception=OSError("TCP connect timed out"), failed=True),  # real cause, last
+        ]),
     }
     successes, failures = write_results(agg, types_by_host, tmp_path)
 
@@ -67,3 +76,6 @@ def test_write_results_writes_files_and_summary(tmp_path):
     assert "OK (1):" in summary
     assert "ECHECS (1):" in summary
     assert "PE_KO" in summary
+    # Must report the real cause, not the opaque wrapper
+    assert "TCP connect timed out" in summary
+    assert "NornirSubTaskError" not in summary

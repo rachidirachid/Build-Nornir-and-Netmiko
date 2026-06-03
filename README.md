@@ -48,6 +48,11 @@ l'exe**, donc tu peux le lancer depuis n'importe où.
 --verbose       log détaillé dans out\_run.log
 ```
 
+> Note : `--timeout` est le délai de lecture par commande. Un équipement injoignable
+> reste bloqué le temps du timeout de connexion TCP par défaut de Netmiko (le runner
+> threadé isole ce blocage par worker). La raison réelle de l'échec (timeout,
+> authentification…) est indiquée dans `out/_run_summary.txt`.
+
 ## Sorties
 
 - `out/<type>/<hostname>.txt` — un fichier consolidé par équipement.
