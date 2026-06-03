@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+devices.csv
+out/
+dist/
+build/
+*.spec
